@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: flyway-with-spring-boot-maven
+  datasource:
+    url: jdbc:postgresql://localhost:5432/${DB_NAME:flyway_demo_dev}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none  # Important: Let Maven Flyway handle all schema changes
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  # Flyway completely disabled in Spring Boot - managed by Maven only
+  flyway:
+    enabled: false
